@@ -151,23 +151,6 @@ export const artworks: Artwork[] = [
     shopType: 'Watercolor · Turmeric Dye',
   },
   {
-    id: 7,
-    year: 2024,
-    title: 'Ashley 1',
-    image: '/images/ashley-1.jpg',
-    alt: 'Ashley 1',
-    artist: 'Ashley Smith',
-    tag: 'Oil on Canvas · Original',
-    description:
-      'A bold, cubist-inflected composition in electric blue, yellow, and green — interlocking geometric forms suggest architecture, landscape, and figure simultaneously. Painted with confident impasto strokes, this oil work pulses with energy and colour, a visual celebration rendered in the language of the avant-garde. Work by Ashley Smith.',
-    medium: 'Oil Paint',
-    size: '48 × 48 in',
-    status: 'Available',
-    inShop: true,
-    shopBadge: 'Original',
-    shopType: 'Oil on Canvas',
-  },
-  {
     id: 8,
     year: 2023,
     title: 'Untitled (Minotauro)',
