@@ -1,17 +1,11 @@
 ---
-// C.PRICE gateway — five sticky notes in fog.
+// C.PRICE gateway — two sticky notes in fog: D.LAMAR (the art) and
+// Durrell Smith (UX design). The music world (LamarCy), Ashley Smith and
+// Original Dogman notes were taken off in Dec 2026.
 //
 // Replaced the three.js diamond-heart ritual (heart → shatter → 3D eggs) with a
 // pure-CSS environment: no canvas, no /gateway/three.min.js (603 KB off the
 // landing page). Assets still live in public/gateway/ for the worlds below.
-//
-// Two behaviours from the old gateway are load-bearing and survive intact:
-//   1. LamarCy does NOT navigate — it reveals #rest (LamarCyWorld) in place.
-//      Its href is the real /?world=lamarcy URL so it still works without JS
-//      and on middle-click; JS intercepts a plain click to skip the reload.
-//   2. /?world=lamarcy[#hash] bypasses the gateway outright. Checkout return
-//      trips and the IG bio depend on it, and it carries ?s= attribution.
-import LamarCyWorld from '../components/LamarCyWorld.astro';
 import OrbNav from '../components/OrbNav.astro';
 
 // /gateway/* is cached for a week (see netlify.toml), and these sheets keep
@@ -24,10 +18,7 @@ const ASSET_V = 3;
 // Copy is verbatim from the previous .egglabels overlay.
 const WORLDS = [
   { cls: 'pink',   href: '/art/#gallery',                who: 'D.LAMAR',        role: 'The Painter',    line: 'The Art',                           photo: '/gateway/note-dlamar.webp',  baked: true },
-  { cls: 'blue',   href: '/?world=lamarcy',              who: 'LamarCy',        role: 'The Songwriter', line: 'The Music',                     inPage: true, photo: '/gateway/note-blank-d.webp', logo: '/gateway/heart.png' },
-  { cls: 'yellow', href: '/ashley',                          who: 'Ashley Smith',   role: 'The Voice',      line: 'her songs & stories',              photo: '/gateway/note-blank-a.webp' },
   { cls: 'green',  href: 'https://ux.cprice.studio', who: 'Durrell Smith',  role: 'UX Design',      line: 'the design work',                  photo: '/gateway/note-blank-b.webp' },
-  { cls: 'rust',   href: 'https://dogman.cprice.studio',                   who: 'Original Dogman', role: 'The Sculptor',  line: 'one-of-one sculptures and wearable art', logo: '/gateway/logo-dogman.webp', photo: '/gateway/note-blank-c.webp' },
 ];
 ---
 <html lang="en">
@@ -36,10 +27,9 @@ const WORLDS = [
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C.PRICE</title>
 <link rel="canonical" href={new URL('/', Astro.site ?? 'https://cprice.studio').toString()}>
-<meta name="description" content="C.PRICE — design thinking, fine art finish. The work of Durrell Smith: painting, music, UX design, and one-of-one sculpture.">
+<meta name="description" content="C.PRICE — design thinking, fine art finish. The work of Durrell Smith: painting and UX design.">
 <style is:global>
-/* Gateway-only chrome. Base tokens, type roles and every world style live in
-   LamarCyWorld.astro, which this page renders inside #rest. */
+/* Gateway-only chrome. */
 
 /* Self-hosted like Oswald/Anton — the landing page should not wait on a
    third-party font request, and a failed load would drop the handwriting to
@@ -354,12 +344,11 @@ html,body{max-width:100%;overflow-x:hidden}
 body.locked{overflow:hidden;height:100vh}
 #veil{position:fixed;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .55s ease;z-index:50}
 #veil.on{opacity:1;pointer-events:auto}
-#rest{display:none}
 </style>
 </head>
 <body class="locked">
 
-<!-- ============ GATEWAY: five eggs in fog ============ -->
+<!-- ============ GATEWAY: two notes in fog ============ -->
 <div id="veil"></div>
 <div id="hero">
   <div class="fog" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span></div>
@@ -374,7 +363,7 @@ body.locked{overflow:hidden;height:100vh}
   <ul class="worlds" id="worlds">
     {WORLDS.map((w) => (
       <li>
-        <a class={`world ${w.cls}`} href={w.href} data-inpage={w.inPage ? 'true' : undefined}
+        <a class={`world ${w.cls}`} href={w.href}
            aria-label={`${w.who} · ${w.role} — ${w.line}`}>
           <span class="eggwrap">
             <span class="c-back" aria-hidden="true"></span>
@@ -403,31 +392,10 @@ body.locked{overflow:hidden;height:100vh}
   <div class="fog front" aria-hidden="true"><span class="g1"></span><span class="g2"></span></div>
 </div>
 
-<div id="rest">
-<LamarCyWorld />
-</div><!-- /rest -->
-
 <OrbNav />
 
 <script is:inline>
 (function(){
-  function openWorld(){
-    document.getElementById('hero').style.display = 'none';
-    document.getElementById('rest').style.display = 'block';
-    document.body.classList.remove('locked');
-    window.scrollTo(0,0);
-    setTimeout(()=>document.getElementById('veil').classList.remove('on'), 120);
-  }
-
-  // Deep link: /?world=lamarcy[#singles] skips the gateway (checkout return
-  // trips, IG bio). Must run before anything else binds.
-  if (new URLSearchParams(location.search).get('world') === 'lamarcy') {
-    openWorld();
-    var target = location.hash && document.querySelector(location.hash);
-    if (target) setTimeout(function(){ target.scrollIntoView(); }, 200);
-    return;
-  }
-
   var veil = document.getElementById('veil');
 
   document.querySelectorAll('#worlds .world').forEach(function(a){
@@ -436,11 +404,6 @@ body.locked{overflow:hidden;height:100vh}
       // open a new tab or window the way the browser intends.
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
-      if (a.dataset.inpage === 'true'){        // LamarCy lives below the gate
-        e.preventDefault();
-        openWorld();
-        return;
-      }
       e.preventDefault();                       // brief veil, then travel
       veil.classList.add('on');
       var href = a.getAttribute('href');
