@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Prints from '@/components/Prints.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<BaseLayout
+  title="Giclée Prints — D. Lamar / C.PRICE"
+  description="Open-edition giclée prints of original D. Lamar watercolors and mixed media, printed to order on 100% cotton Hahnemühle paper."
+>
+  <nav>
+    <a href="/art" class="nav-logo">
+      Durrell Lamar Smith <span class="nav-tag">/ C.PRICE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/art">The Art</a></li>
+      <li><a href="/art#shop">Original Works</a></li>
+      <li><a href="/art#commissions">Commissions</a></li>
+    </ul>
+  </nav>
+  <div style="padding-top:64px;"><Prints standalone /></div>
+  <Footer />
+</BaseLayout>

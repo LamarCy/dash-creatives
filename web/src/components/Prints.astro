@@ -1,0 +1,136 @@
+---
+// Open-edition giclée prints. Data: src/data/prints.ts. Buttons stay as
+// "Opening soon" until /store/prints-status says Stripe + Prodigi are set.
+import { PRINT_PIECES, PRINT_SIZES, PRINT_SHIPPING_CENTS, formatUsd } from '@/data/prints';
+
+interface Props {
+  /** Show the full intro (the /prints page) or the short teaser (on /art). */
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
+const fromPrice = formatUsd(Math.min(...Object.values(PRINT_SIZES).map((s) => s.priceCents)));
+---
+
+<section id="prints" class="section" data-prints>
+  <div class="section-header">
+    <p class="chapter-label">Open Edition</p>
+    <h2 class="section-title">Giclée <em>Prints</em></h2>
+    <p class="prints-intro">
+      Open-edition prints of original D. Lamar works, from {fromPrice}. Each one is printed to order in archival
+      pigment inks on Hahnemühle Photo Rag, a 100% cotton fine art paper, and shipped in a protective tube from a
+      US print lab. {formatUsd(PRINT_SHIPPING_CENTS)} shipping in the US.
+    </p>
+  </div>
+
+  <div class="prints-grid">
+    {PRINT_PIECES.map((p) => (
+      <article class="shop-card print-card" id={p.slug}>
+        <div class="shop-img print-img">
+          <div class="shop-img-inner">
+            <img src={p.image} alt={`${p.title}, ${p.year}`} loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="shop-info">
+          <h3 class="shop-name">{p.title}</h3>
+          <p class="shop-type print-meta">{p.medium} · {p.year}</p>
+          <div class="print-sizes">
+            {p.sizes.map((id) => (
+              <button
+                type="button"
+                class="print-size"
+                data-piece={p.slug}
+                data-size={id}
+                disabled
+              >
+                <span>{PRINT_SIZES[id].label}</span>
+                <span class="print-price">{formatUsd(PRINT_SIZES[id].priceCents)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="prints-note" data-prints-note>Print orders open soon.</p>
+  {!standalone && (
+    <div style="margin-top:28px;position:relative;z-index:1;">
+      <a href="/prints" class="btn btn-sm">All prints</a>
+    </div>
+  )}
+</section>
+
+<style>
+  #prints { background: var(--white); border-top: 1px solid var(--rule); }
+  .prints-intro {
+    max-width: 60ch; margin-top: 22px; color: var(--ink-mid);
+    font-family: 'EB Garamond', serif; font-size: 1.08rem; line-height: 1.6;
+  }
+  .prints-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; z-index: 1; }
+  .print-img { aspect-ratio: 4/5; background: var(--paper); padding: 18px; }
+  .print-img img { object-fit: contain !important; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12); }
+  .print-meta { margin-bottom: 14px; }
+  .print-sizes { display: flex; flex-direction: column; gap: 8px; }
+  .print-size {
+    display: flex; justify-content: space-between; align-items: center; width: 100%;
+    min-height: 44px; padding: 10px 14px; cursor: pointer;
+    font-family: 'DM Mono', monospace; font-weight: 300; font-size: 0.74rem; letter-spacing: 0.08em;
+    background: transparent; color: var(--ink); border: 1px solid var(--rule);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .print-size:hover:not(:disabled) { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .print-size:disabled { cursor: default; color: var(--ink-light); }
+  .print-size[aria-busy='true'] { opacity: 0.6; }
+  .print-price { font-weight: 400; }
+  .prints-note {
+    margin-top: 32px; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 0.74rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); position: relative; z-index: 1;
+  }
+  @media (max-width: 1100px) { .prints-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .prints-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-prints]');
+  const note = root?.querySelector<HTMLElement>('[data-prints-note]');
+  const buttons = Array.from(root?.querySelectorAll<HTMLButtonElement>('.print-size') ?? []);
+
+  async function init() {
+    try {
+      const res = await fetch('/store/prints-status', { cache: 'no-store' });
+      const data = await res.json();
+      if (!data?.ready) return;
+    } catch {
+      return; // stays "opening soon" (also the case in local dev)
+    }
+    buttons.forEach((b) => (b.disabled = false));
+    if (note) note.textContent = 'Made to order · Ships in about 1–2 weeks · Choose a size to check out';
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', async () => {
+      if (b.disabled) return;
+      buttons.forEach((x) => (x.disabled = true));
+      b.setAttribute('aria-busy', 'true');
+      try {
+        const res = await fetch('/store/print-checkout', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ piece: b.dataset.piece, size: b.dataset.size }),
+        });
+        const data = await res.json();
+        if (data?.url) {
+          window.location.href = data.url;
+          return;
+        }
+        throw new Error(data?.error ?? 'checkout_failed');
+      } catch {
+        if (note) note.textContent = 'Checkout could not open just now. Please try again in a moment.';
+        buttons.forEach((x) => (x.disabled = false));
+        b.removeAttribute('aria-busy');
+      }
+    }),
+  );
+
+  init();
+</script>
