@@ -1,0 +1,34 @@
+---
+// Stripe Checkout success_url for prints: /prints/thanks?session_id=cs_...
+// Tells the store to place the print order right away (the 15-minute
+// print-sweep schedule catches it anyway if this page never loads).
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Thank you — your print is on its way" description="Your print order has been received.">
+  <section class="section" style="min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;">
+    <div>
+      <p class="chapter-label" style="justify-content:center;">Order received</p>
+      <h1 class="section-title">Thank you — <em>your print is being made.</em></h1>
+      <p style="margin-top:24px;color:var(--ink-mid);max-width:52ch;margin-left:auto;margin-right:auto;">
+        Each print is made to order and usually ships within about a week. Your receipt from Stripe has the
+        details. Questions about your order: <a href="mailto:durrell.smith03@gmail.com?subject=Print%20order">durrell.smith03@gmail.com</a>.
+      </p>
+      <div style="margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="/prints" class="btn">More prints</a>
+        <a href="/art" class="btn">Back to the art</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    const id = new URLSearchParams(location.search).get('session_id');
+    if (id && /^cs_[a-zA-Z0-9_]+$/.test(id)) {
+      fetch('/store/print-fulfil', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ session_id: id }),
+        keepalive: true,
+      }).catch(() => {});
+    }
+  </script>
+</BaseLayout>
