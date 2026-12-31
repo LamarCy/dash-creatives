@@ -309,7 +309,7 @@ nav {
 .tier-left p { font-family: 'DM Mono', monospace; font-weight: 300; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.32); }
 .tier-price { font-family: 'DM Mono', monospace; font-weight: 300; font-size: 0.74rem; color: rgba(255, 255, 255, 0.5); }
 
-/* Studio services: light paper like Available Works, so it reads as a pause
+/* Studio services: light paper like Current Works, so it reads as a pause
    after the dark Commissions band. Text-only cards, no reveal animation. */
 #services { background: var(--paper); border-top: 1px solid var(--rule); position: relative; }
 #services::before {
