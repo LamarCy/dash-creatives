@@ -302,9 +302,9 @@ export const artworks: Artwork[] = [
       'A dense, layered assemblage of torn materials, broken glass, birch bark, and paint — earthy browns, muted greens, and deep blacks collide in a composition of controlled tension. Named for the Roman god of boundaries, this work explores thresholds, endings, and the rawness of what lies at the edge.',
     medium: 'Mixed Media Assemblage',
     size: '48 × 30 in',
-    status: 'Available',
+    status: 'Not for Sale',
     inShop: true,
-    shopBadge: 'Original',
+    shopBadge: 'Not for Sale',
     shopType: 'Mixed Media',
   },
   {
