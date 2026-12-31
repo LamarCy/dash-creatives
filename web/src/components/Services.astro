@@ -10,7 +10,7 @@ const services = [
     kicker: '01',
     name: 'Original Works',
     detail:
-      'Paintings and assemblage made by hand in the Atlanta studio. Ask what is on the easel now, or what might suit a room you have in mind.',
+      'Paintings and assemblage made by hand in the Atlanta studio. Ask what's on the easel now, or what might suit a room you have in mind.',
     more: { href: '#shop', label: 'See available works' },
     cta: 'Ask about originals',
     href: mailto(
@@ -34,7 +34,7 @@ const services = [
     kicker: '03',
     name: 'Framing',
     detail:
-      'Framing for original art, prints and works on paper. Send a photo, the size and where it will hang, and we will talk through what suits the piece.',
+      'Framing for original art, prints and works on paper. Send a photo, the size and where it will hang, and we'll talk through what suits the piece.',
     cta: 'Ask about framing',
     href: mailto(
       'Framing inquiry',
@@ -45,7 +45,7 @@ const services = [
     kicker: '04',
     name: 'Painting Restoration',
     detail:
-      'Care for paintings that have seen some life. Send photos of the piece and the damage, and I will tell you honestly what can be done.',
+      'Care for paintings that have seen some life. Send photos of the piece and the damage, and I'll tell you honestly what can be done.',
     cta: 'Ask about restoration',
     href: mailto(
       'Painting restoration inquiry',
@@ -72,7 +72,9 @@ const services = [
         <p class="service-detail">{s.detail}</p>
         <div class="service-actions">
           <a href={s.href} class="btn btn-sm">{s.cta}</a>
-          {s.more && <a href={s.more.href} class="service-more">{s.more.label} &rarr;</a>}
+          {s.more
+            ? <a href={s.more.href} class="service-more">{s.more.label} &rarr;</a>
+            : <span class="service-more" aria-hidden="true"></span>}
         </div>
       </div>
     ))}
