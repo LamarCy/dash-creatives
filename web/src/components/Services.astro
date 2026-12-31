@@ -1,0 +1,80 @@
+---
+// Studio services: what the studio takes on beyond the work on the walls.
+// No prices or turnaround times here on purpose. Each one starts with an
+// email, same as the commission and availability buttons elsewhere on the page.
+const mailto = (subject: string, body: string) =>
+  `mailto:durrell.smith03@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+const services = [
+  {
+    kicker: '01',
+    name: 'Original Works',
+    detail:
+      'Paintings and assemblage made by hand in the Atlanta studio. Ask what is on the easel now, or what might suit a room you have in mind.',
+    more: { href: '#shop', label: 'See available works' },
+    cta: 'Ask about originals',
+    href: mailto(
+      'Inquiry: original works',
+      "Hi Durrell,\n\nI'm interested in an original piece.\n\n- A work I saw on the site (if any):\n- Size or space I have in mind:\n- Anything else:\n\nThanks,\n",
+    ),
+  },
+  {
+    kicker: '02',
+    name: 'Commissions',
+    detail:
+      'A piece made for you, from a person, a dog, a place or a song. Every commission starts with a conversation about the story behind it.',
+    more: { href: '#commissions', label: 'See commission tiers' },
+    cta: 'Start a commission',
+    href: mailto(
+      'Commission inquiry',
+      "Hi Durrell,\n\nI'd like to commission a piece. Here's what I have in mind:\n\n- Subject (person, dog, place, song, feeling):\n- Size preference:\n- Timeline / deadline:\n- A short story (one paragraph is plenty):\n\nThanks,\n",
+    ),
+  },
+  {
+    kicker: '03',
+    name: 'Framing',
+    detail:
+      'Framing for original art, prints and works on paper. Send a photo, the size and where it will hang, and we will talk through what suits the piece.',
+    cta: 'Ask about framing',
+    href: mailto(
+      'Framing inquiry',
+      "Hi Durrell,\n\nI have a piece I'd like framed.\n\n- What it is (painting, print, work on paper, other):\n- Size:\n- Where it will hang:\n- A photo is attached\n\nThanks,\n",
+    ),
+  },
+  {
+    kicker: '04',
+    name: 'Painting Restoration',
+    detail:
+      'Care for paintings that have seen some life. Send photos of the piece and the damage, and I will tell you honestly what can be done.',
+    cta: 'Ask about restoration',
+    href: mailto(
+      'Painting restoration inquiry',
+      "Hi Durrell,\n\nI have a painting that needs some care.\n\n- What it is (medium, size, rough age):\n- What happened to it:\n- Photos of the piece and the damage are attached\n\nThanks,\n",
+    ),
+  },
+];
+---
+
+<section id="services" class="section">
+  <div class="section-header">
+    <p class="chapter-label">Studio Services</p>
+    <h2 class="section-title">From the <em>Studio</em></h2>
+    <p class="services-intro">
+      Original work, commissions, framing and painting restoration, all out of the same
+      Atlanta studio. Write about any of them and we'll start with a conversation.
+    </p>
+  </div>
+  <div class="services-grid">
+    {services.map((s) => (
+      <div class="service-card">
+        <p class="service-kicker">{s.kicker}</p>
+        <h3 class="service-name">{s.name}</h3>
+        <p class="service-detail">{s.detail}</p>
+        <div class="service-actions">
+          <a href={s.href} class="btn btn-sm">{s.cta}</a>
+          {s.more && <a href={s.more.href} class="service-more">{s.more.label} &rarr;</a>}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
